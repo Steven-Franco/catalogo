@@ -1,0 +1,121 @@
+/* ======================================================
+   RESPONSIVE.CSS
+   Técnicas: Flexbox (base), CSS Grid (desktop), Media Queries
+   Breakpoints:
+     Móvil   -> hasta 767px   (estilos base, mobile-first)
+     Tablet  -> 768px - 1023px
+     Desktop -> 1024px en adelante
+   ====================================================== */
+
+/* ------------------------------------------------------
+   EVITAR SCROLL HORIZONTAL EN CUALQUIER DISPOSITIVO
+   ------------------------------------------------------ */
+html, body{
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------
+   BASE MOBILE-FIRST (aplica desde 0px, pensado para <768px)
+   ------------------------------------------------------ */
+
+/* Diseño base con Flexbox para productos: .product-grid / .product */
+.product-grid,
+.productos{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Productos en una sola columna en móvil */
+.product,
+.producto{
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Imágenes fluidas: nunca se desbordan del contenedor */
+.product img,
+.producto img{
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Menú vertical en móvil */
+.site-nav ul{
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------
+   TABLET (768px - 1023px)
+   2 columnas, menú más amplio, ajuste de fuentes/imágenes
+   ------------------------------------------------------ */
+@media (min-width: 768px) and (max-width: 1023px){
+
+  /* 2 columnas de productos con Flexbox */
+  .product,
+  .producto{
+    width: calc(50% - 20px);
+    max-width: none;
+  }
+
+  /* Menú más amplio (horizontal, con más espacio) */
+  .site-nav ul{
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  /* Ajuste de fuentes */
+  .site-header h1{
+    font-size: 1.75rem;
+  }
+  .product h3,
+  .producto h3{
+    font-size: 1.15rem;
+  }
+
+  /* Ajuste de imágenes */
+  .product img,
+  .producto img{
+    height: 180px;
+    object-fit: contain;
+  }
+}
+
+/* ------------------------------------------------------
+   DESKTOP (1024px en adelante)
+   CSS Grid para el catálogo de productos
+   ------------------------------------------------------ */
+@media (min-width: 1024px){
+
+  .product-grid,
+  .productos{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product,
+  .producto{
+    width: auto;
+    max-width: none;
+  }
+
+  .site-nav ul{
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .site-header h1{
+    font-size: 2rem;
+  }
+
+  .product img,
+  .producto img{
+    height: 160px;
+  }
+}
